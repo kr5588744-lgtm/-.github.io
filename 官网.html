@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PST.网络传媒 - 用创意驱动传播新可能</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif; }
+        body { background-color: #121212; color: #fff; line-height: 1.6; }
+        /* 导航栏样式 */
+        .navbar { width: 100%; padding: 1.5rem 5%; display: flex; justify-content: space-between; align-items: center; background: rgba(18,18,18,0.9); backdrop-filter: blur(8px); position: fixed; top: 0; z-index: 999; }
+        .logo { font-size: 1.8rem; font-weight: bold; color: #fff; text-decoration: none; }
+        .nav-menu { display: flex; gap: 2.5rem; }
+        .nav-menu a { color: #ccc; text-decoration: none; font-size: 1rem; transition: color 0.3s; }
+        .nav-menu a:hover { color: #fff; }
+        /* 英雄区样式 */
+        .hero { height: 100vh; padding: 0 5%; display: flex; flex-direction: column; justify-content: center; background: linear-gradient(135deg, #1a1a1a 0%, #0f0f0f 100%); position: relative; margin-top: 80px; }
+        .hero::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: url(https://picsum.photos/id/1/1920/1080) no-repeat center; background-size: cover; opacity: 0.1; mix-blend-mode: lighten; }
+        .hero-content { position: relative; max-width: 800px; }
+        .hero-title { font-size: 3.5rem; font-weight: bold; margin-bottom: 1rem; border-bottom: 1px solid #fff; padding-bottom: 0.5rem; }
+        .hero-subtitle { font-size: 1.2rem; color: #bbb; margin-bottom: 2rem; }
+        .btn-group { display: flex; gap: 1.5rem; }
+        .btn { padding: 0.8rem 2rem; border-radius: 4px; text-decoration: none; font-weight: 500; transition: all 0.3s; }
+        .btn-primary { background: #fff; color: #121212; }
+        .btn-primary:hover { background: #eee; transform: translateY(-2px); }
+        .btn-secondary { border: 1px solid #fff; color: #fff; background: transparent; }
+        .btn-secondary:hover { background: rgba(255,255,255,0.1); transform: translateY(-2px); }
+        /* 通用板块标题 */
+        .section-title { font-size: 2rem; font-weight: bold; margin-bottom: 2rem; padding-left: 1rem; border-left: 3px solid #fff; }
+        /* 服务板块 */
+        .services { padding: 8rem 5%; background: #1a1a1a; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+        .service-card { background: #222; padding: 2rem; border-radius: 8px; transition: all 0.3s; }
+        .service-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
+        .service-icon { font-size: 2rem; margin-bottom: 1rem; color: #fff; }
+        .service-title { font-size: 1.3rem; margin-bottom: 0.8rem; }
+        .service-desc { color: #bbb; }
+        /* 案例板块 */
+        .cases { padding: 8rem 5%; background: #121212; }
+        .cases-filter { display: flex; gap: 1.5rem; margin-bottom: 2rem; }
+        .filter-btn { padding: 0.5rem 1.2rem; background: #222; border: none; color: #fff; border-radius: 4px; cursor: pointer; transition: background 0.3s; }
+        .filter-btn:hover, .filter-btn.active { background: #fff; color: #121212; }
+        .cases-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .case-card { background: #222; border-radius: 8px; overflow: hidden; transition: all 0.3s; }
+        .case-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
+        .case-img { width: 100%; height: 200px; object-fit: cover; }
+        .case-info { padding: 1.5rem; }
+        .case-title { font-size: 1.2rem; margin-bottom: 0.5rem; }
+        .case-desc { color: #bbb; font-size: 0.9rem; }
+        /* 团队板块 */
+        .team { padding: 8rem 5%; background: #1a1a1a; }
+        .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
+        .team-card { background: #222; border-radius: 8px; overflow: hidden; transition: all 0.3s; }
+        .team-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
+        .team-img { width: 100%; height: 300px; object-fit: cover; }
+        .team-info { padding: 1.5rem; text-align: center; }
+        .team-name { font-size: 1.2rem; margin-bottom: 0.3rem; }
+        .team-role { color: #bbb; font-size: 0.9rem; }
+        /* 联系栏 */
+        .contact { padding: 5rem 5%; background: #121212; border-top: 1px solid #222; }
+        .contact-container { display: flex; justify-content: space-between; align-items: center; }
+        .contact-text { font-size: 1.2rem; }
+        .copyright { text-align: center; padding: 2rem 0; background: #0f0f0f; color: #bbb; font-size: 0.9rem; }
+    </style>
+    <!-- 引入图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <a href="#" class="logo">PST.</a>
+        <div class="nav-menu">
+            <a href="#home">首页</a>
+            <a href="#about">关于我们</a>
+            <a href="#services">服务项目</a>
+            <a href="#cases">案例展示</a>
+            <a href="#team">团队介绍</a>
+            <a href="#news">新闻动态</a>
+            <a href="#contact">联系我们</a>
+        </div>
+    </nav>
+
+    <!-- 英雄区 -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="hero-title">PST.网络传媒</h1>
+            <p class="hero-subtitle">用创意连接品牌与用户，以技术驱动传播新可能</p>
+            <div class="btn-group">
+                <a href="#services" class="btn btn-primary">查看服务</a>
+                <a href="#contact" class="btn btn-secondary">联系我们</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 服务项目 -->
+    <section class="services" id="services">
+        <h2 class="section-title">我们的服务</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <<i class="fa-solid fa-bullhorn service-icon"></</i>
+                <h3 class="service-title">品牌全案策划</h3>
+                <p class="service-desc">从品牌定位到视觉落地，提供一体化传播策略，助力品牌提升市场影响力。</p>
+            </div>
+            <div class="service-card">
+                <<i class="fa-solid fa-video service-icon"></</i>
+                <h3 class="service-title">新媒体运营</h3>
+                <p class="service-desc">涵盖短视频、社交平台代运营，打造爆款内容，实现用户精准触达与转化。</p>
+            </div>
+            <div class="service-card">
+                <<i class="fa-solid fa-brain service-icon"></</i>
+                <h3 class="service-title">数字营销推广</h3>
+                <p class="service-desc">包含SEO/SEM、信息流广告投放，以数据为导向，优化投放效果，降低获客成本。</p>
+            </div>
+            <div class="service-card">
+                <<i class="fa-solid fa-pen-nib service-icon"></</i>
+                <h3 class="service-title">内容创意制作</h3>
+                <p class="service-desc">提供图文、视频、H5等全品类内容生产，用创意内容传递品牌核心价值。</p>
+            </div>
+            <div class="service-card">
+                <<i class="fa-solid fa-sitemap service-icon"></</i>
+                <h3 class="service-title">媒体资源整合</h3>
+                <p class="service-desc">对接全网媒体渠道，涵盖门户、行业垂直、KOL资源，实现传播矩阵全覆盖。</p>
+            </div>
+            <div class="service-card">
+                <<i class="fa-solid fa-chart-line service-icon"></</i>
+                <h3 class="service-title">数据监测分析</h3>
+                <p class="service-desc">实时追踪传播效果，生成多维度数据报告，提供策略优化建议。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 案例展示 -->
+    <section class="cases" id="cases">
+        <h2 class="section-title">成功案例</h2>
+        <div class="cases-filter">
+            <button class="filter-btn active">全部案例</button>
+            <button class="filter-btn">电商行业</button>
+            <button class="filter-btn">餐饮行业</button>
+            <button class="filter-btn">科技行业</button>
+        </div>
+        <div class="cases-grid">
+            <div class="case-card">
+                <img src="https://picsum.photos/id/20/600/400" alt="电商品牌推广案例" class="case-img">
+                <div class="case-info">
+                    <h3 class="case-title">某电商品牌618营销全案</h3>
+                    <p class="case-desc">通过短视频+直播组合策略，实现GMV突破5000万，同比增长120%。</p>
+                </div>
+            </div>
+            <div class="case-card">
+                <img src="https://picsum.photos/id/26/600/400" alt="餐饮品牌新媒体运营案例" class="case-img">
+                <div class="case-info">
+                    <h3 class="case-title">连锁餐饮品牌新媒体运营</h3>
+                    <p class="case-desc">搭建抖音+小红书内容矩阵，3个月门店客流量提升40%，粉丝增长20万。</p>
+                </div>
+            </div>
+            <div class="case-card">
+                <img src="https://picsum.photos/id/48/600/400" alt="科技产品上市推广案例" class="case-img">
+                <div class="case-info">
+                    <h3 class="case-title">科技新品上市传播推广</h3>
+                    <p class="case-desc">整合行业KOL+信息流投放，产品首发周销量突破3万台，品牌声量提升80%。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 团队介绍 -->
+    <section class="team" id="team">
+        <h2 class="section-title">专业团队</h2>
+        <div class="team-grid">
+            <div class="team-card">
+                <img src="https://picsum.photos/id/64/400/600" alt="团队成员-创意总监" class="team-img">
+                <div class="team-info">
+                    <h3 class="team-name">张创意</h3>
+                    <p class="team-role">创意总监 | 10年传媒行业经验</p>
+                </div>
+            </div>
+            <div class="team-card">
+                <img src="https://picsum.photos/id/65/400/600" alt="团队成员-运营总监" class="team-img">
+                <div class="team-info">
+                    <h3 class="team-name">李运营</h3>
+                    <p class="team-role">运营总监 | 8年新媒体操盘经验</p>
+                </div>
+            </div>
+            <div class="team-card">
+                <img src="https://picsum.photos/id/91/400/600" alt="团队成员-技术负责人" class="team-img">
+                <div class="team-info">
+                    <h3 class="team-name">王技术</h3>
+                    <p class="team-role">技术负责人 | 12年数字营销技术经验</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系栏 -->
+    <section class="contact" id="contact">
+        <div class="contact-container">
+            <div class="contact-text">
+                <h3>携手PST.，开启品牌传播新征程</h3>
+                <p>咨询热线：400-123-PST1</p>
+                <p>邮箱：contact@pstmedia.com</p>
+            </div>
+            <a href="#contact" class="btn btn-primary">立即咨询</a>
+        </div>
+    </section>
+
+    <!-- 版权信息 -->
+    <div class="copyright">
+        <p>© 2024 PST.网络传媒 版权所有 | 京ICP备12345678号</p>
+    </div>
+
+    <!-- 简单交互脚本 -->
+    <script>
+        // 筛选按钮切换
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            });
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
